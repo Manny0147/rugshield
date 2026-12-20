@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { WalletPanel } from "@/components/WalletPanel";
+import { SolanaWalletPanel } from "@/components/SolanaWalletPanel";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
@@ -124,12 +125,15 @@ export default function Home() {
             </h1>
             <p className="text-zinc-500 text-sm">Multi-chain token risk · honeypot · tax scanner</p>
           </div>
-          <WalletPanel
-            onSelectToken={(addr) => {
-              setAddress(addr);
-              setSelectedToken(null);
-            }}
-          />
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <SolanaWalletPanel />
+            <WalletPanel
+              onSelectToken={(addr) => {
+                setAddress(addr);
+                setSelectedToken(null);
+              }}
+            />
+          </div>
         </header>
 
         <div className="flex gap-3 overflow-x-auto pb-4 mb-6">

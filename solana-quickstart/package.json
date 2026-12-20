@@ -1,0 +1,22 @@
+{
+  "name": "solana-quickstart",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sign-message": "node sign-message.ts",
+    "start": "node index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@solana-program/token": "^0.19.0",
+    "@solana-program/token-2022": "^0.21.0",
+    "@solana/kit": "^8.7.0",
+    "@solana/kit-plugin-rpc": "^0.23.0",
+    "@solana/kit-plugin-signer": "^0.24.0"
+  }
+}
