@@ -62,12 +62,17 @@ export function WalletPanel({ onSelectToken }: { onSelectToken: (address: string
 
   if (!isConnected) {
     return (
-      <button
-        onClick={() => connect({ connector: connectors[0] })}
-        className="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/20"
-      >
-        Connect MetaMask
-      </button>
+      <div className="flex flex-wrap gap-2">
+        {connectors.map((connector) => (
+          <button
+            key={connector.uid}
+            onClick={() => connect({ connector })}
+            className="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/20"
+          >
+            Connect {connector.name}
+          </button>
+        ))}
+      </div>
     );
   }
 
