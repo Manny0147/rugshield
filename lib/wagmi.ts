@@ -1,10 +1,22 @@
 import { http, createConfig } from "wagmi";
 import { mainnet } from "wagmi/chains";
-import { metaMask } from "wagmi/connectors";
+import {
+  coinbaseWallet,
+  injected,
+  metaMask,
+  walletConnect,
+} from "wagmi/connectors";
+
+const walletConnectProjectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
 
 export const config = createConfig({
   chains: [mainnet],
-  connectors: [metaMask()],
+  connectors: [
+    metaMask(),
+    coinbaseWallet({ appName: "RugShield" }),
+    injected(),
+    ...(walletConnectProjectId ? [walletConnect({ projectId: walletConnectProjectId })] : []),
+  ],
   transports: {
     [mainnet.id]: http(),
   },

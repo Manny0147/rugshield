@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # Docker: /app/app/main.py + /app/detector
 # Local:  backend/app/main.py + detector/
@@ -21,6 +21,7 @@ for candidate in (_HERE.parent, _HERE.parent.parent, _HERE.parent.parent.parent)
 from detector.detector import RugPullDetector
 from detector.honeypot import simulate_honeypot
 from detector.models import RiskReport
+from detector.solana_honeypot import is_solana_address, simulate_solana_honeypot
 
 app = FastAPI(title="RugShield API", version="1.0.0")
 
@@ -44,9 +45,27 @@ class AnalyzeResponse(BaseModel):
     honeypot: dict | None = None
 
 
+class SolanaHoneypotRequest(BaseModel):
+    mint_address: str
+    sol_amount: float = Field(default=0.01, gt=0, le=100)
+
+
 @app.get("/health")
 async def health():
     return {"status": "ok", "service": "rugshield"}
+
+
+@app.post("/solana/honeypot")
+async def analyze_solana_honeypot(req: SolanaHoneypotRequest):
+    if not is_solana_address(req.mint_address):
+        raise HTTPException(status_code=400, detail="Invalid Solana mint address")
+    loop = asyncio.get_running_loop()
+    return await loop.run_in_executor(
+        None,
+        simulate_solana_honeypot,
+        req.mint_address,
+        round(req.sol_amount * 1_000_000_000),
+    )
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)
